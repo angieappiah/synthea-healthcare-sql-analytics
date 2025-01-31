@@ -1,0 +1,648 @@
+--Hospital Project
+
+/**
+----Please download the csv file here: 
+https://synthea.mitre.org/downloads
+2. Load All The Files To SQL Serve Dev Environment
+INSTRUCTION: Use The File Names As Your File Names
+**/
+
+--1loading care plan csv file into dev
+drop table if exists careplans
+
+use SqlTraining
+--create table to insert data 
+create table CarePlans
+(
+Id varchar (200) null, 
+[START] varchar (100)null,	
+[STOP] Varchar (100)null,	
+PATIENT	varchar (200) null,
+ENCOUNTER varchar (200) null,
+CODE varchar (200) null,
+[DESCRIPTION]	varchar (200) null, 
+REASONCODE	varchar (200) null,
+REASONDESCRIPTION varchar(500) null
+)
+ --bulk insert
+ bulk insert CarePlans
+ from 'C:\Users\Ahnji\Documents\ETL Training\Hospital Project\careplans.csv'
+with
+(format='csv', firstrow = 2,
+fieldterminator=',',
+rowterminator='0x0a'
+)
+Select * FROM CarePlans
+
+
+
+
+--2loading care plan csv file into dev
+DROP TABLE IF EXISTS Allergies
+
+USE SqlTraining
+
+-- Create table to insert data
+CREATE TABLE Allergies
+(
+    START VARCHAR(100) NULL,
+    STOP VARCHAR(100) NULL,
+    PATIENT VARCHAR(200) NULL,
+    ENCOUNTER VARCHAR(200) NULL,
+    CODE VARCHAR(200) NULL,
+    SYSTEM VARCHAR(100) NULL,
+    DESCRIPTION VARCHAR(500) NULL,
+    TYPE VARCHAR(200) NULL,
+    CATEGORY VARCHAR(200) NULL,
+    REACTION1 VARCHAR(500) NULL,
+    DESCRIPTION1 VARCHAR(500) NULL,
+    SEVERITY1 VARCHAR(100) NULL,
+    REACTION2 VARCHAR(500) NULL,
+    DESCRIPTION2 VARCHAR(500) NULL,
+    SEVERITY2 VARCHAR(100) NULL
+)
+
+-- Bulk insert
+BULK INSERT Allergies
+FROM 'C:\Users\Ahnji\Documents\ETL Training\Hospital Project\allergies.csv'
+WITH
+(
+    FORMAT = 'CSV',
+    FIRSTROW = 2,
+    FIELDTERMINATOR = ',',
+    ROWTERMINATOR = '0x0A'
+)
+SELECT * FROM Allergies
+
+
+
+
+--3loading care plan csv file into dev
+DROP TABLE IF EXISTS Claims
+
+USE SqlTraining
+
+-- Create table to insert data
+CREATE TABLE Claims
+(
+    Id VARCHAR(200) NULL,
+    PATIENTID VARCHAR(200) NULL,
+    PROVIDERID VARCHAR(200) NULL,
+    PRIMARYPATIENTINSURANCEID VARCHAR(200) NULL,
+    SECONDARYPATIENTINSURANCEID VARCHAR(200) NULL,
+    DEPARTMENTID INT NULL,
+    PATIENTDEPARTMENTID INT NULL,
+    DIAGNOSIS1 VARCHAR(200) NULL,
+    DIAGNOSIS2 VARCHAR(200) NULL,
+    DIAGNOSIS3 VARCHAR(200) NULL,
+    DIAGNOSIS4 VARCHAR(200) NULL,
+    DIAGNOSIS5 VARCHAR(200) NULL,
+    DIAGNOSIS6 VARCHAR(200) NULL,
+    DIAGNOSIS7 VARCHAR(200) NULL,
+    DIAGNOSIS8 VARCHAR(200) NULL,
+    REFERRINGPROVIDERID VARCHAR(200) NULL,
+    APPOINTMENTID VARCHAR(200) NULL,
+    CURRENTILLNESSDATE VARCHAR(100) NULL,
+    SERVICEDATE VARCHAR(100) NULL,
+    SUPERVISINGPROVIDERID VARCHAR(200) NULL,
+    STATUS1 VARCHAR(100) NULL,
+    STATUS2 VARCHAR(100) NULL,
+    STATUSP VARCHAR(100) NULL,
+    OUTSTANDING1 DECIMAL(18,2) NULL,
+    OUTSTANDING2 DECIMAL(18,2) NULL,
+    OUTSTANDINGP DECIMAL(18,2) NULL,
+    LASTBILLEDDATE1 VARCHAR(100) NULL,
+    LASTBILLEDDATE2 VARCHAR(100) NULL,
+    LASTBILLEDDATEP VARCHAR(100) NULL,
+    HEALTHCARECLAIMTYPEID1 VARCHAR(100) NULL,
+    HEALTHCARECLAIMTYPEID2 VARCHAR(100) NULL
+)
+
+-- Bulk insert
+BULK INSERT Claims
+FROM 'C:\Users\Ahnji\Documents\ETL Training\Hospital Project\claims.csv'
+WITH
+(
+    FORMAT = 'CSV',
+    FIRSTROW = 2,
+    FIELDTERMINATOR = ',',
+    ROWTERMINATOR = '0x0A'
+)
+SELECT * FROM Claims
+
+
+
+--create table to insert data
+
+--4 loading care plan csv file into dev
+DROP TABLE IF EXISTS Claims_transactions
+
+create table Claims_transactions
+( 
+Id varchar (1000)null,
+[CLAIMID] varchar (1000)null,	
+[CHARGEID] Varchar (1000)null,	
+PATIENTID	varchar (1000) null,
+[TYPE] varchar (1000) null,
+AMOUNT varchar (1000) null,
+[METHOD] varchar (1000) null,
+[FROMDATE]	varchar (1000) null,
+[TODATE] varchar (1000) null,
+[PLACEOFSERVICE] varchar (1000) null,
+[PROCEDURECODE] varchar (1000) null,
+[MODIFIER1] varchar (1000) null,
+[MODIFIER2] varchar (1000) null,
+[DIAGNOSISREF1] varchar (1000) null,
+[DIAGNOSISREF2] varchar (1000) null,
+DIAGNOSISREF3	varchar (1000) null,
+DIAGNOSISREF4	varchar (1000) null,
+UNITS	varchar (1000) null,
+DEPARTMENTID	varchar (1000) null,
+NOTES	varchar (1000) null,
+UNITAMOUNT	varchar (1000) null,
+TRANSFEROUTID varchar (1000) null,
+TRANSFERTYPE	varchar (1000) null,
+PAYMENTS	varchar (1000) null,
+ADJUSTMENTS	varchar (1000) null,
+TRANSFERS	varchar (1000) null,
+OUTSTANDING	varchar (1000) null,
+APPOINTMENTID	varchar (1000) null,
+LINENOTE	varchar (1000) null,
+PATIENTINSURANCEID	varchar (1000) null,
+FEESCHEDULEID	varchar (1000) null,
+PROVIDERID	varchar (1000) null,
+SUPERVISINGPROVIDERID	varchar (1000) null,
+)
+
+--bulk insert
+
+ bulk insert Claims_transactions
+ from 'C:\Users\Ahnji\Documents\ETL Training\Hospital Project\Claims_transactions.csv'
+with
+(format='csv', firstrow = 2,
+fieldterminator=',',
+rowterminator='0x0a'
+)
+
+Select * 
+From Claims_transactions
+
+
+
+--4loading care plan csv file into dev
+drop table if exists Conditions
+
+-- Create table to insert data
+create table Conditions
+(
+    [START] varchar(100) null,
+    [STOP] varchar(100) null,
+    PATIENT varchar(200) null,
+    ENCOUNTER varchar(200) null,
+    SYSTEM varchar(500) null,
+    CODE varchar(200) null,
+    [DESCRIPTION] varchar(500) null
+)
+
+-- Bulk insert data from the CSV file
+bulk insert Conditions
+from 'C:\Users\Ahnji\Documents\ETL Training\Hospital Project\conditions.csv'
+with
+(
+    format = 'csv',
+    firstrow = 2,
+    fieldterminator = ',',
+    rowterminator = '0x0a'
+)
+
+Select * FROM Conditions
+
+
+
+-- Create table to insert data
+drop table if exists Devices
+CREATE TABLE Devices
+( 
+    [START] VARCHAR(1000) NULL,	
+    [STOP] VARCHAR(1000) NULL,	
+    PATIENT VARCHAR(1000) NULL,
+    ENCOUNTER VARCHAR(1000) NULL,
+    CODE VARCHAR(1000) NULL,
+    [DESCRIPTION] VARCHAR(1000) NULL,
+    [UDI] VARCHAR(1000) NULL
+);
+
+-- Bulk insert
+BULK INSERT Devices
+FROM 'C:\Users\Ahnji\Documents\ETL Training\Hospital Project\Devices.csv'
+WITH
+(
+    FORMAT = 'CSV', 
+    FIRSTROW = 2,
+    FIELDTERMINATOR = ',',
+    ROWTERMINATOR = '0x0A'
+);
+
+SELECT * FROM Devices
+
+
+
+-- Create table to insert data 
+drop table if exists Encounters
+CREATE TABLE Encounters
+(
+    Id VARCHAR(1000) NULL,
+    [START] VARCHAR(1000) NULL,	
+    [STOP] VARCHAR(1000) NULL,	
+    PATIENT VARCHAR(1000) NULL,
+    ORGANIZATION VARCHAR(1000) NULL,
+    [PROVIDER] VARCHAR(1000) NULL,
+    PAYER VARCHAR(1000) NULL,
+    [ENCOUNTERCLASS] VARCHAR(1000) NULL,
+    [CODE] VARCHAR(1000) NULL,
+    [DESCRIPTION] VARCHAR(1000) NULL,
+    [BASE_ENCOUNTER_COST] VARCHAR(1000) NULL,
+    TOTAL_CLAIM_COST VARCHAR(2000) NULL,
+    PAYER_COVERAGE VARCHAR(1000) NULL,
+    REASONCODE VARCHAR(1000) NULL,
+    REASONDESCRIPTION VARCHAR(1000) NULL
+)
+
+-- Bulk insert
+BULK INSERT Encounters
+FROM 'C:\Users\Ahnji\Documents\ETL Training\Hospital Project\Encounters.csv'
+WITH
+(
+    FORMAT = 'CSV', 
+    FIRSTROW = 2,
+    FIELDTERMINATOR = ',',
+    ROWTERMINATOR = '0x0A'
+)
+
+SELECT * FROM Encounters
+
+
+-- Create table to insert data 
+drop table if exists Imaging_studies
+CREATE TABLE Imaging_studies
+(
+    Id VARCHAR(1000) NULL,
+    [DATE] VARCHAR(1000) NULL,		
+    PATIENT VARCHAR(1000) NULL,
+    ENCOUNTER VARCHAR(1000) NULL,
+    [SERIES_UID] VARCHAR(1000) NULL,
+    BODYSITE_CODE VARCHAR(1000) NULL,
+    [BODYSITE_DESCRIPTION] VARCHAR(1000) NULL,
+    [MODALITY_CODE] VARCHAR(400) NULL,
+    [MODALITY_DESCRIPTION] VARCHAR(1000) NULL,
+    [INSTANCE_UID] VARCHAR(1000) NULL,
+    SOP_CODE VARCHAR(1000) NULL,
+    SOP_DESCRIPTION VARCHAR(1000) NULL,
+    PROCEDURE_CODE VARCHAR(1000) NULL
+)
+
+-- Bulk insert
+BULK INSERT Imaging_studies
+FROM 'C:\Users\Ahnji\Documents\ETL Training\Hospital Project\Imaging_studies.csv'
+WITH
+(
+    FORMAT = 'CSV', 
+    FIRSTROW = 2,
+    FIELDTERMINATOR = ',',
+    ROWTERMINATOR = '0x0A'
+)
+
+SELECT * FROM Imaging_studies
+
+
+-- Create table to insert data 
+drop table if exists Immunizations
+CREATE TABLE Immunizations
+( 
+    [DATE] VARCHAR(1000) NULL,	
+    PATIENT VARCHAR(1000) NULL,
+    ENCOUNTER VARCHAR(1000) NULL,
+    [Code] VARCHAR(1000) NULL,
+    [DESCRIPTION] VARCHAR(1000) NULL,
+    BASE_COST VARCHAR(1000) NULL
+)
+
+-- Bulk insert
+BULK INSERT Immunizations
+FROM 'C:\Users\Ahnji\Documents\ETL Training\Hospital Project\Immunizations.csv'
+WITH
+(
+    FORMAT = 'CSV', 
+    FIRSTROW = 2,
+    FIELDTERMINATOR = ',',
+    ROWTERMINATOR = '0x0A'
+)
+
+SELECT * FROM Immunizations
+
+
+-- Create table to insert data
+drop table if exists Medications
+CREATE TABLE Medications
+(
+    [START] VARCHAR(1000) NULL,	
+    [STOP] VARCHAR(1000) NULL,	
+    PATIENT VARCHAR(1000) NULL,
+    PAYER VARCHAR(1000) NULL,
+    [ENCOUNTER] VARCHAR(1000) NULL,
+    [CODE] VARCHAR(1000) NULL,
+    [DESCRIPTION] VARCHAR(1000) NULL,
+    [BASE_COST] VARCHAR(1000) NULL,
+    PAYER_COVERAGE VARCHAR(1000) NULL,
+    DISPENSES VARCHAR(1000) NULL,
+    TOTALCOST VARCHAR(1000) NULL,
+    REASONCODE VARCHAR(1000) NULL,
+    REASONDESCRIPTION VARCHAR(1000) NULL
+)
+
+-- Bulk insert
+BULK INSERT Medications
+FROM 'C:\Users\Ahnji\Documents\ETL Training\Hospital Project\Medications.csv'
+WITH
+(
+    FORMAT = 'CSV', 
+    FIRSTROW = 2,
+    FIELDTERMINATOR = ',',
+    ROWTERMINATOR = '0x0A'
+)
+
+SELECT * FROM Medications
+
+
+-- Create table to insert data 
+drop table if exists Observations
+CREATE TABLE Observations
+( 
+    [DATE] VARCHAR(1000) NULL,	
+    PATIENT VARCHAR(1000) NULL,
+    ENCOUNTER VARCHAR(1000) NULL,
+    [CATEGORY] VARCHAR(1000) NULL,
+    [Code] VARCHAR(1000) NULL,
+    [DESCRIPTION] VARCHAR(1000) NULL,
+    [Value] VARCHAR(1000) NULL,
+    [Units] VARCHAR(1000) NULL,
+    [Type] VARCHAR(1000) NULL
+)
+
+-- Bulk insert
+BULK INSERT Observations
+FROM 'C:\Users\Ahnji\Documents\ETL Training\Hospital Project\Observations.csv'
+WITH
+(
+    FORMAT = 'CSV', 
+    FIRSTROW = 2,
+    FIELDTERMINATOR = ',',
+    ROWTERMINATOR = '0x0A'
+)
+
+SELECT * FROM Observations
+
+
+-- Create table to insert data 
+drop table if exists Organizations
+CREATE TABLE Organizations
+( 
+    [Id] VARCHAR(1000) NULL,
+    [NAME] VARCHAR(1000) NULL,	
+    [ADDRESS] VARCHAR(1000) NULL,
+    CITY VARCHAR(1000) NULL,
+    [STATE] VARCHAR(1000) NULL,
+    [ZIP] VARCHAR(1000) NULL,
+    [LAT] VARCHAR(1000) NULL,
+    [LON] VARCHAR(1000) NULL,
+    [PHONE] VARCHAR(1000) NULL,
+    [REVENUE] VARCHAR(1000) NULL,
+    [UTILIZATION] VARCHAR(1000) NULL
+)
+
+-- Bulk insert
+BULK INSERT Organizations
+FROM 'C:\Users\Ahnji\Documents\ETL Training\Hospital Project\Organizations.csv'
+WITH
+(
+    FORMAT = 'CSV', 
+    FIRSTROW = 2,
+    FIELDTERMINATOR = ',',
+    ROWTERMINATOR = '0x0A'
+)
+
+SELECT * FROM Organizations
+
+
+-- Create table to insert data
+drop table if exists Patients
+CREATE TABLE Patients
+(
+    Id VARCHAR(1000) NULL,
+    [BIRTHDATE] VARCHAR(1000) NULL,	
+    [DEATHDATE] VARCHAR(1000) NULL,	
+    [SSN] VARCHAR(1000) NULL,	
+    DRIVERS VARCHAR(1000) NULL,
+    PASSPORT VARCHAR(1000) NULL,
+    [PREFIX] VARCHAR(1000) NULL,
+    [FIRST] VARCHAR(1000) NULL,
+    [MIDDLE] VARCHAR(1000) NULL,
+    [LAST] VARCHAR(1000) NULL,
+    SUFFIX VARCHAR(1000) NULL,
+    MAIDEN VARCHAR(1000) NULL,
+    MARITAL VARCHAR(1000) NULL,
+    RACE VARCHAR(1000) NULL,
+    ETHNICITY VARCHAR(1000) NULL,
+    GENDER VARCHAR(1000) NULL,
+    BIRTHPLACE VARCHAR(1000) NULL,
+    [ADDRESS] VARCHAR(1000) NULL,
+    CITY VARCHAR(1000) NULL,
+    [STATE] VARCHAR(1000) NULL,
+    COUNTY VARCHAR(1000) NULL,
+    FIPS VARCHAR(1000) NULL,
+    ZIP VARCHAR(1000) NULL,
+    LAT VARCHAR(1000) NULL,
+    LON VARCHAR(1000) NULL,
+    HEALTHCARE_EXPENSES VARCHAR(1000) NULL,
+    HEALTHCARE_COVERAGE VARCHAR(1000) NULL,
+    INCOME VARCHAR(1000) NULL
+)
+
+-- Bulk insert
+BULK INSERT Patients
+FROM 'C:\Users\Ahnji\Documents\ETL Training\Hospital Project\Patients.csv'
+WITH
+(
+    FORMAT = 'CSV', 
+    FIRSTROW = 2,
+    FIELDTERMINATOR = ',',
+    ROWTERMINATOR = '0x0A'
+)
+
+SELECT * FROM Patients
+
+
+-- Create table to insert data 
+drop table if exists Payer_transitions
+CREATE TABLE Payer_transitions
+( 
+    [PATIENT] VARCHAR(1000) NULL,
+    [MEMBERID] VARCHAR(1000) NULL,
+    [START_DATE] VARCHAR(1000) NULL,
+    [END_DATE] VARCHAR(1000) NULL,
+    PAYER VARCHAR(1000) NULL,
+    [SECONDARY_PAYER] VARCHAR(1000) NULL,
+    [PLAN_OWNERSHIP] VARCHAR(1000) NULL,
+    [OWNER_NAME] VARCHAR(1000) NULL
+)
+
+-- Bulk insert
+BULK INSERT Payer_transitions
+FROM 'C:\Users\Ahnji\Documents\ETL Training\Hospital Project\Payer_transitions.csv'
+WITH
+(
+    FORMAT = 'CSV', 
+    FIRSTROW = 2,
+    FIELDTERMINATOR = ',',
+    ROWTERMINATOR = '0x0A'
+)
+
+SELECT * FROM Payer_transitions
+
+
+-- Create table to insert data 
+drop table if exists Payers
+CREATE TABLE Payers
+(
+    Id VARCHAR(1000) NULL,
+    [NAME] VARCHAR(1000) NULL,	
+    [OWNERSHIP] VARCHAR(1000) NULL,	
+    [ADDRESS] VARCHAR(1000) NULL,	
+    CITY VARCHAR(1000) NULL,
+    STATE_HEADQUARTERED VARCHAR(1000) NULL,
+    [ZIP] VARCHAR(1000) NULL,
+    [PHONE] VARCHAR(1000) NULL,
+    [AMOUNT_COVERED] VARCHAR(1000) NULL,
+    [AMOUNT_UNCOVERED] VARCHAR(1000) NULL,
+    REVENUE VARCHAR(1000) NULL,
+    COVERED_ENCOUNTERS VARCHAR(1000) NULL,
+    UNCOVERED_ENCOUNTERS VARCHAR(1000) NULL,
+    COVERED_MEDICATIONS VARCHAR(1000) NULL,
+    UNCOVERED_MEDICATIONS VARCHAR(1000) NULL,
+    COVERED_PROCEDURES VARCHAR(1000) NULL,
+    UNCOVERED_PROCEDURES VARCHAR(1000) NULL,
+    [COVERED_IMMUNIZATIONS] VARCHAR(1000) NULL,
+    UNCOVERED_IMMUNIZATIONS VARCHAR(1000) NULL,
+    [UNIQUE_CUSTOMERS] VARCHAR(1000) NULL,
+    QOLS_AVG VARCHAR(1000) NULL,
+    MEMBER_MONTHS VARCHAR(1000) NULL
+)
+
+-- Bulk insert
+BULK INSERT Payers
+FROM 'C:\Users\Ahnji\Documents\ETL Training\Hospital Project\Payers.csv'
+WITH
+(
+    FORMAT = 'CSV', 
+    FIRSTROW = 2,
+    FIELDTERMINATOR = ',',
+    ROWTERMINATOR = '0x0A'
+)
+
+SELECT * FROM Payers
+
+
+-- Create table to insert data 
+drop table if exists Procedures
+CREATE TABLE Procedures
+(
+    [START] VARCHAR(1000) NULL,	
+    [STOP] VARCHAR(1000) NULL,	
+    PATIENT VARCHAR(1000) NULL,
+    [ENCOUNTER] VARCHAR(1000) NULL,
+    [SYSTEM] VARCHAR(1000) NULL,
+    [CODE] VARCHAR(1000) NULL,
+    [DESCRIPTION] VARCHAR(1000) NULL,
+    [BASE_COST] VARCHAR(1000) NULL,
+    REASONCODE VARCHAR(1000) NULL,
+    REASONDESCRIPTION VARCHAR(1000) NULL
+)
+
+-- Bulk insert
+BULK INSERT Procedures
+FROM 'C:\Users\Ahnji\Documents\ETL Training\Hospital Project\Procedures.csv'
+WITH
+(
+    FORMAT = 'CSV', 
+    FIRSTROW = 2,
+    FIELDTERMINATOR = ',',
+    ROWTERMINATOR = '0x0A'
+)
+
+SELECT * FROM Procedures
+
+
+-- Create table to insert data 
+drop table if exists Providers
+CREATE TABLE Providers
+(
+    Id VARCHAR(1000) NULL,
+    [ORGANIZATION] VARCHAR(1000) NULL,
+    [NAME] VARCHAR(1000) NULL,
+    [GENDER] VARCHAR(1000) NULL,	
+    SPECIALITY VARCHAR(1000) NULL,
+    [ADDRESS] VARCHAR(1000) NULL,
+    [CITY] VARCHAR(1000) NULL,
+    [STATE] VARCHAR(1000) NULL,
+    [ZIP] VARCHAR(1000) NULL,
+    [LAT] VARCHAR(1000) NULL,
+    [LON] VARCHAR(1000) NULL,
+    ENCOUNTERS VARCHAR(1000) NULL,
+    [PROCEDURES] VARCHAR(1000) NULL
+)
+
+-- Bulk insert
+BULK INSERT Providers
+FROM 'C:\Users\Ahnji\Documents\ETL Training\Hospital Project\Providers.csv'
+WITH
+(
+    FORMAT = 'CSV', 
+    FIRSTROW = 2,
+    FIELDTERMINATOR = ',',
+    ROWTERMINATOR = '0x0A'
+)
+
+SELECT * FROM Providers
+
+
+-- Create table to insert data
+drop table if exists Supplies
+CREATE TABLE Supplies
+(
+    [DATE] VARCHAR(1000) NULL,
+    [PATIENT] VARCHAR(1000) NULL,
+    [ENCOUNTER] VARCHAR(1000) NULL,	
+    CODE VARCHAR(1000) NULL,
+    [DESCRIPTION] VARCHAR(1000) NULL,
+    [QUANTITY] VARCHAR(1000) NULL
+)
+
+-- Bulk insert
+BULK INSERT Supplies
+FROM 'C:\Users\Ahnji\Documents\ETL Training\Hospital Project\Supplies.csv'
+WITH
+(
+    FORMAT = 'CSV', 
+    FIRSTROW = 2,
+    FIELDTERMINATOR = ',',
+    ROWTERMINATOR = '0x0A'
+)
+
+SELECT * FROM Supplies
+
+
+
+
+
+
+
