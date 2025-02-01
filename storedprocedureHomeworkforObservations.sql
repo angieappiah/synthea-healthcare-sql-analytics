@@ -18,7 +18,7 @@ GO
 
 CREATE or Alter PROCEDURE sp_PullObservationsData
 	-- Add the parameters for the stored procedure here
-	 (@DESCRIPTION VARCHAR(100)
+	 (@CATEGORY VARCHAR(100)
 	)
 
 AS
@@ -38,6 +38,6 @@ BEGIN
       ,[Units]
       ,[Type]
   FROM [Emade_Dev].[dbo].[Observations]
-  WHERE DESCRIPTION = @description
+  WHERE CATEGORY = @CATEGORY
 END
 GO
